@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>3D Global App</title>
+<style>body{margin:0}</style>
+<script src="https://unpkg.com/globe.gl"></script></head>
+<body><div id="globe"></div>
+<script>
+ const places=[{name:'Gurugram',lat:28.4595,lng:77.0266},
+               {name:'New Delhi',lat:28.6139,lng:77.2090}];
+ const g=Globe()(document.getElementById('globe'))
+  .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+  .pointsData(places).pointLat('lat').pointLng('lng')
+  .pointColor(()=>'red').pointAltitude(0.1).pointLabel('name');
+ g.pointOfView({lat:28.6,lng:77.2,altitude:2});
+ g.controls().autoRotate=true;
+</script></body></html>
